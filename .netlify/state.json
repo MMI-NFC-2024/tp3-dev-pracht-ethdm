@@ -1,0 +1,19 @@
+{
+	"geolocation": {
+		"data": {
+			"city": "Besançon",
+			"country": {
+				"code": "FR",
+				"name": "France"
+			},
+			"subdivision": {
+				"code": "BFC",
+				"name": "Bourgogne-Franche-Comté"
+			},
+			"timezone": "Europe/Paris",
+			"latitude": 47.2455,
+			"longitude": 6.0209
+		},
+		"timestamp": 1757332404225
+	}
+}
