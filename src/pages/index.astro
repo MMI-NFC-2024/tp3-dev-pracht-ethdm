@@ -36,6 +36,7 @@ document.querySelector("#species")?.addEventListener("change", (evt) => {
     </div>
   </div>
 
+
   <div class="chart-section">
     <h2 class="text-xl mb-4">Graphique général - Toutes les espèces</h2>
     <PlotFigure
@@ -65,6 +66,42 @@ document.querySelector("#species")?.addEventListener("change", (evt) => {
     background-color: #f8f9fa;
     border-radius: 8px;
     margin-bottom: 30px;
+  }
+
+  .select-group {
+    margin-bottom: 25px;
+    padding: 15px;
+    background-color: #ffffff;
+    border-radius: 8px;
+    box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+  }
+
+  .select-group h2 {
+    margin-bottom: 10px;
+    color: #333;
+  }
+
+  #species, #iframe-select, #anchors-select {
+    padding: 12px 15px;
+    border-radius: 6px;
+    border: 2px solid #ddd;
+    font-size: 16px;
+    font-family: 'Inter', Arial, Helvetica, sans-serif;
+    background-color: white;
+    cursor: pointer;
+    width: 100%;
+    max-width: 300px;
+    transition: all 0.3s ease;
+  }
+
+  #species:focus, #iframe-select:focus, #anchors-select:focus {
+    outline: none;
+    border-color: #4ecdc4;
+    box-shadow: 0 0 0 3px rgba(78, 205, 196, 0.1);
+  }
+
+  #species:hover, #iframe-select:hover, #anchors-select:hover {
+    border-color: #4ecdc4;
   }
 
   .btn {
