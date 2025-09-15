@@ -1,0 +1,297 @@
+---
+import Layout from "../layouts/Layout.astro";
+import GraphicSpecies from "../components/GraphicSpecies.astro";
+import { Tabs, TabsList, TabsTab, TabsPanel } from 'accessible-astro-components';
+---
+
+<Layout>
+    <div class="single-page-container">
+        <nav class="top-nav">
+            <div class="nav-content">
+                <h1 class="text-2xl font-bold">Toutes les espèces - Navigation par onglets</h1>
+                <a href="/" class="back-home">← Accueil</a>
+            </div>
+        </nav>
+        
+        <div class="main-content">
+            <Tabs class="species-tabs">
+                <TabsList class="tabs-list">
+                    <TabsTab 
+                        id="adelie-tab" 
+                        controls="adelie-panel" 
+                        class="tab adelie-tab"
+                        selected
+                    >
+                        Adelie
+                    </TabsTab>
+                    <TabsTab 
+                        id="gentoo-tab" 
+                        controls="gentoo-panel" 
+                        class="tab gentoo-tab"
+                    >
+                        Gentoo
+                    </TabsTab>
+                    <TabsTab 
+                        id="chinstrap-tab" 
+                        controls="chinstrap-panel" 
+                        class="tab chinstrap-tab"
+                    >
+                        Chinstrap
+                    </TabsTab>
+                </TabsList>
+
+                <TabsPanel 
+                    id="adelie-panel" 
+                    labelledby="adelie-tab" 
+                    class="tab-panel"
+                    selected
+                >
+                    <GraphicSpecies species="Adelie" />
+                </TabsPanel>
+
+                <TabsPanel 
+                    id="gentoo-panel" 
+                    labelledby="gentoo-tab" 
+                    class="tab-panel"
+                >
+                    <GraphicSpecies species="Gentoo" />
+                </TabsPanel>
+
+                <TabsPanel 
+                    id="chinstrap-panel" 
+                    labelledby="chinstrap-tab" 
+                    class="tab-panel"
+                >
+                    <GraphicSpecies species="Chinstrap" />
+                </TabsPanel>
+            </Tabs>
+        </div>
+    </div>
+</Layout>
+
+<style>
+    @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap');
+    
+    html, body {
+        font-family: 'Inter', Arial, sans-serif;
+    }
+
+    .single-page-container {
+        min-height: 100vh;
+        background-color: #f8f9fa;
+    }
+
+    .top-nav {
+        background: rgba(255, 255, 255, 0.95);
+        backdrop-filter: blur(10px);
+        border-bottom: 1px solid #e0e0e0;
+        padding: 20px 0;
+        margin-bottom: 30px;
+    }
+
+    .nav-content {
+        max-width: 1200px;
+        margin: 0 auto;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        padding: 0 20px;
+    }
+
+    .back-home {
+        color: #666;
+        text-decoration: none;
+        font-weight: 500;
+        padding: 8px 16px;
+        border-radius: 6px;
+        transition: all 0.3s ease;
+    }
+
+    .back-home:hover {
+        color: #333;
+        background-color: #f0f0f0;
+    }
+
+    .main-content {
+        max-width: 1200px;
+        margin: 0 auto;
+        padding: 0 20px;
+    }
+
+    .species-tabs {
+        width: 100%;
+    }
+
+    /* Styles pour les onglets */
+    :global(.tabs-list) {
+        display: flex;
+        gap: 4px;
+        margin-bottom: 0;
+        border-bottom: 2px solid #e0e0e0;
+    }
+
+    :global(.tab) {
+        flex-grow: 1;
+        padding: 16px 24px;
+        border: none;
+        border-top-left-radius: 8px;
+        border-top-right-radius: 8px;
+        background-color: #f8f9fa;
+        color: #666;
+        font-weight: 600;
+        font-size: 16px;
+        cursor: pointer;
+        transition: all 0.3s ease;
+        border-bottom: 3px solid transparent;
+        font-family: 'Inter', Arial, sans-serif;
+    }
+
+    :global(.tab:hover) {
+        background-color: #e9ecef;
+        color: #333;
+    }
+
+    :global(.tab:focus-visible) {
+        outline: 2px solid #007acc;
+        outline-offset: 2px;
+    }
+
+    /* Styles spécifiques pour chaque espèce */
+    :global(.adelie-tab[aria-selected='true']) {
+        background-color: #ff6b6b;
+        color: white;
+        border-bottom-color: #ff6b6b;
+    }
+
+    :global(.adelie-tab:hover) {
+        background-color: #ff5252;
+        color: white;
+    }
+
+    :global(.gentoo-tab[aria-selected='true']) {
+        background-color: #4ecdc4;
+        color: white;
+        border-bottom-color: #4ecdc4;
+    }
+
+    :global(.gentoo-tab:hover) {
+        background-color: #26d0ce;
+        color: white;
+    }
+
+    :global(.chinstrap-tab[aria-selected='true']) {
+        background-color: #feca57;
+        color: #333;
+        border-bottom-color: #feca57;
+    }
+
+    :global(.chinstrap-tab:hover) {
+        background-color: #fed330;
+        color: #333;
+    }
+
+    /* Styles pour les panneaux */
+    :global(.tab-panel) {
+        background-color: white;
+        border-radius: 0 0 8px 8px;
+        border: 2px solid #e0e0e0;
+        border-top: none;
+        min-height: 400px;
+        padding: 0;
+        box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+    }
+
+    /* Animation de transition pour les panneaux */
+    :global(.tab-panel[aria-hidden='false']) {
+        animation: fadeIn 0.3s ease-in-out;
+    }
+
+    @keyframes fadeIn {
+        from {
+            opacity: 0;
+            transform: translateY(10px);
+        }
+        to {
+            opacity: 1;
+            transform: translateY(0);
+        }
+    }
+
+    /* Responsive */
+    @media (max-width: 768px) {
+        .nav-content {
+            flex-direction: column;
+            gap: 15px;
+            text-align: center;
+        }
+
+        .nav-content h1 {
+            font-size: 1.5rem;
+        }
+
+        :global(.tabs-list) {
+            flex-direction: column;
+            gap: 2px;
+        }
+
+        :global(.tab) {
+            padding: 12px 16px;
+            font-size: 14px;
+            border-radius: 6px;
+            margin-bottom: 2px;
+        }
+
+        :global(.tab-panel) {
+            border-radius: 6px;
+            border: 2px solid #e0e0e0;
+            min-height: 300px;
+        }
+
+        .main-content {
+            padding: 0 10px;
+        }
+    }
+
+    /* Support pour le mode sombre */
+    @media (prefers-color-scheme: dark) {
+        .single-page-container {
+            background-color: #1a1a1a;
+        }
+
+        .top-nav {
+            background: rgba(26, 26, 26, 0.95);
+            border-bottom-color: #333;
+        }
+
+        :global(.tab) {
+            background-color: #2a2a2a;
+            color: #ccc;
+        }
+
+        :global(.tab:hover) {
+            background-color: #3a3a3a;
+            color: #fff;
+        }
+
+        :global(.tab-panel) {
+            background-color: #2a2a2a;
+            border-color: #333;
+        }
+    }
+
+    /* Respect des préférences de mouvement réduit */
+    @media (prefers-reduced-motion: reduce) {
+        :global(.tab), 
+        .back-home,
+        :global(.tab-panel) {
+            transition: none;
+        }
+
+        @keyframes fadeIn {
+            from, to {
+                opacity: 1;
+                transform: none;
+            }
+        }
+    }
+</style>

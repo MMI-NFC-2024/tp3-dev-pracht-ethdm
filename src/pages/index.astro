@@ -16,25 +16,36 @@ import penguins from "../assets/penguins.json";
       <option value="Chinstrap">Chinstrap</option>
       <option value="Gentoo">Gentoo</option>
     </select>
+    
+
+    <div class="select-group">
+      <h2 class="text-xl mb-4">Naviguer vers d'autres pages :</h2>
+      <select id="page-navigation">
+        <option value="">Choisir une page</option>
+        <option value="/test-iframe">Test Iframe</option>
+        <option value="/single-page-anchors">Page avec ancres</option>
+        <option value="/single-page-anchors-tabs">Page avec tabs</option>
+      </select>
+    </div>
+    
     <script>
+
 document.querySelector("#species")?.addEventListener("change", (evt) => {
   const value = (evt.target as HTMLSelectElement).value;
   if (value) {
-    // Navigation vers le sous-dossier species
+
     window.location.href = `/species/${value}`;
   }
 });
+
+document.querySelector("#page-navigation")?.addEventListener("change", (evt) => {
+  const value = (evt.target as HTMLSelectElement).value;
+  if (value) {
+
+    window.location.href = value;
+  }
+});
     </script>
-    
-    <div class="other-pages flex gap-4 flex-wrap justify-center mb-6">
-      <a href="/test-iframe" class="btn btn-secondary">
-        🖼️ Test Iframe
-      </a>
-      <a href="/single-page-anchors" class="btn btn-secondary">
-        ⚓ Page avec ancres
-      </a>
-    </div>
-  </div>
 
 
   <div class="chart-section">
@@ -81,7 +92,7 @@ document.querySelector("#species")?.addEventListener("change", (evt) => {
     color: #333;
   }
 
-  #species, #iframe-select, #anchors-select {
+  #species, #page-navigation {
     padding: 12px 15px;
     border-radius: 6px;
     border: 2px solid #ddd;
@@ -94,13 +105,13 @@ document.querySelector("#species")?.addEventListener("change", (evt) => {
     transition: all 0.3s ease;
   }
 
-  #species:focus, #iframe-select:focus, #anchors-select:focus {
+  #species:focus, #page-navigation:focus {
     outline: none;
     border-color: #4ecdc4;
     box-shadow: 0 0 0 3px rgba(78, 205, 196, 0.1);
   }
 
-  #species:hover, #iframe-select:hover, #anchors-select:hover {
+  #species:hover, #page-navigation:hover {
     border-color: #4ecdc4;
   }
 
